@@ -281,6 +281,25 @@ app.delete('/states/name/:statename', (req, res)=>{
     })
 })
 
+//route 13 
+
+app.delete('/states/low-literacy/:percentage', (req, res) => {
+
+    const percentage = Number(req.params.percentage);
+    let deletedCount = 0;
+
+    for (let i = states.length - 1; i >= 0; i--) {
+        if (states[i].literacyRate < percentage) {
+            states.splice(i, 1);
+            deletedCount++;
+        }
+    }
+
+    res.status(200).json({
+        deletedCount: deletedCount
+    });
+});
+
 app.listen(5000, (req, res)=>{
     console.log("server is running on the 5000");
 })
