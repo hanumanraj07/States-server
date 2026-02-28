@@ -68,19 +68,13 @@ app.get('/states/highest-gdp', (req, res) => {
         return res.status(404).json({ message: "data not found" });
     }
 
-    let max = states[0].gdp; 
-    let stateName = states[0].name;
-
-    for (let i = 1; i < states.length; i++) {
-        if (states[i].gdp > max) {
-            max = states[i].gdp;
-            stateName = states[i].name;
-        }
-    }
+    const highest = states.reduce((prev, current) =>
+        current.gdp > prev.gdp ? current : prev
+    );
 
     res.status(200).json({
-        state: stateName,
-        highestGDP: max
+        state: highest.name,
+        highestGDP: highest.gdp
     });
 });
 
