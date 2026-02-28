@@ -43,25 +43,7 @@ app.get('/states', (req, res) => {
     res.status(200).json(data);
 });
 
-
-//Route 2
-
-
-app.get('/states/:id', (req, res)=>{
-    const id = Number(req.params.id);
-    const data = states.find(u => u.id == id);
-
-    if(data){
-        res.status(200).json(data);
-    }
-    else{
-        res.status(404).json({
-            message: "State not found"
-        })
-    }
-})
-
-// Route 3
+// Route 2
 
 app.get('/states/highest-gdp', (req, res) => {
     if (!states || states.length === 0) {
@@ -77,6 +59,24 @@ app.get('/states/highest-gdp', (req, res) => {
         highestGDP: highest.gdp
     });
 });
+
+
+//Route 3
+
+
+app.get('/states/:id', (req, res)=>{
+    const id = Number(req.params.id);
+    const data = states.find(u => u.id == id);
+
+    if(data){
+        res.status(200).json(data);
+    }
+    else{
+        res.status(404).json({
+            message: "State not found"
+        })
+    }
+})
 
 
 //route 4
